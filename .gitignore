@@ -1,0 +1,16 @@
+# Build output
+/target/
+/dist/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Never commit signing material or credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+GithubActionKeys*.txt

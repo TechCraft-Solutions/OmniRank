@@ -1,0 +1,41 @@
+{
+  "id": "AppearanceSection",
+  "name": "AppearanceSection",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowed": null
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowed": null
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowed": null
+    },
+    {
+      "name": "link_text",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowed": null
+    },
+    {
+      "name": "link_href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowed": null
+    }
+  ]
+}

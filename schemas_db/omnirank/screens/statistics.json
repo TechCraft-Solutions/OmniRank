@@ -1,0 +1,932 @@
+{
+  "id": "statistics",
+  "title": "Leaderboard",
+  "description": "LLM Statistics ranked by value from real multi-source data (v2: Mist Solid + retained lime accent, compact table, pagination 50/page, Best-value-by-provider chart strip bound live to the models collection via the chart kind's max aggregate). Stat-card honesty (O-UX-D2): Models in catalog and the results badge are bound live to the models collection; Best value score, Providers and Data sources are labelled snapshots (trend suffix), re-verified against data/models.json (384 rows, best omniValueScore 101.02, 64 providers, captured 2026-12-08) because the template language has no max/distinct-count aggregate for stat cards.",
+  "route": "/",
+  "elements": [
+    {
+      "id": "statistics-root",
+      "component": "column",
+      "props": {
+        "gap": "3",
+        "width": "full",
+        "surface": "background",
+        "padding": "md"
+      },
+      "children": [
+        {
+          "id": "statistics-header",
+          "component": "column",
+          "props": {
+            "gap": "1"
+          },
+          "children": [
+            {
+              "id": "statistics-title",
+              "component": "text",
+              "props": {
+                "text": "LLM Leaderboard",
+                "variant": "heading",
+                "text_size": "xl",
+                "weight": "bold"
+              }
+            },
+            {
+              "id": "statistics-subtitle",
+              "component": "text",
+              "props": {
+                "text": "Real AI model stats from OpenRouter, Artificial Analysis, LMArena, and LiveBench — no estimates.",
+                "variant": "body",
+                "text_colour": "on-surface-variant"
+              }
+            }
+          ]
+        },
+        {
+          "id": "statistics-error",
+          "component": "text",
+          "props": {
+            "text": "{{error}}",
+            "condition": "error",
+            "text_colour": "error"
+          }
+        },
+        {
+          "id": "statistics-summary-grid",
+          "component": "grid",
+          "props": {
+            "columns": "4",
+            "gap": "3",
+            "width": "full"
+          },
+          "children": [
+            {
+              "id": "statistics-stat-models",
+              "component": "stat-card",
+              "props": {
+                "padding": "md",
+                "label": "Models",
+                "value": "{{allModels.length}}",
+                "icon": "bar_chart",
+                "trend": "in catalog · 98 with benchmarks · snapshot",
+                "surface": "high",
+                "rounded": "2xl"
+              },
+              "children": [
+                {
+                  "id": "statistics-stat-models-icon",
+                  "component": "icon",
+                  "props": {
+                    "icon": "bar_chart"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "statistics-stat-best",
+              "component": "stat-card",
+              "props": {
+                "padding": "md",
+                "label": "Best value score",
+                "value": "101.02",
+                "icon": "trending_up",
+                "trend": "deepseek-v4.1-flash-1017 · snapshot",
+                "surface": "high",
+                "rounded": "2xl"
+              },
+              "children": [
+                {
+                  "id": "statistics-stat-best-icon",
+                  "component": "icon",
+                  "props": {
+                    "icon": "trending_up"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "statistics-stat-providers",
+              "component": "stat-card",
+              "props": {
+                "padding": "md",
+                "label": "Providers",
+                "value": "64",
+                "icon": "check_circle",
+                "trend": "Distinct model providers · snapshot",
+                "surface": "high",
+                "rounded": "2xl"
+              },
+              "children": [
+                {
+                  "id": "statistics-stat-providers-icon",
+                  "component": "icon",
+                  "props": {
+                    "icon": "check_circle"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "statistics-stat-sources",
+              "component": "stat-card",
+              "props": {
+                "padding": "md",
+                "label": "Data sources",
+                "value": "3",
+                "icon": "star",
+                "trend": "OpenRouter, AA, LiveBench · snapshot",
+                "surface": "high",
+                "rounded": "2xl"
+              },
+              "children": [
+                {
+                  "id": "statistics-stat-sources-icon",
+                  "component": "icon",
+                  "props": {
+                    "icon": "star"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "statistics-chart-slot",
+          "component": "container",
+          "props": {
+            "type": "column",
+            "gap": "2"
+          },
+          "children": [
+            {
+              "id": "statistics-chart-panel",
+              "component": "column",
+              "props": {
+                "gap": "3",
+                "padding": "md",
+                "surface": "low",
+                "rounded": "2xl",
+                "width": "full"
+              },
+              "children": [
+                {
+                  "id": "statistics-chart",
+                  "component": "chart",
+                  "props": {
+                    "title": "Best value by provider — top 5",
+                    "items": "{{allModels}}",
+                    "group_by": "provider",
+                    "value_field": "valueDisplay",
+                    "aggregate": "max",
+                    "variant": "bar",
+                    "limit": 5,
+                    "padding": "0"
+                  }
+                },
+                {
+                  "id": "statistics-chart-caption",
+                  "component": "text",
+                  "props": {
+                    "text": "Highest value per provider, from the catalogue below (benchmarked models only). Values are the bar labels; the same ranking is in the table.",
+                    "variant": "caption",
+                    "text_colour": "on-surface-variant"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "statistics-filter-panel",
+          "component": "column",
+          "props": {
+            "gap": "3",
+            "padding": "md",
+            "surface": "low",
+            "rounded": "2xl",
+            "width": "full"
+          },
+          "children": [
+            {
+              "id": "statistics-filter-title",
+              "component": "text",
+              "props": {
+                "text": "Filter columns",
+                "variant": "subtitle",
+                "weight": "semibold"
+              }
+            },
+            {
+              "id": "statistics-filter-form",
+              "component": "form",
+              "props": {
+                "action": "model.list",
+                "type": "row",
+                "gap": "3",
+                "align": "end",
+                "wrap": true
+              },
+              "children": [
+                {
+                  "id": "statistics-filter-search",
+                  "component": "input",
+                  "props": {
+                    "name": "search",
+                    "label": "Model",
+                    "placeholder": "Search model id…",
+                    "width": "64"
+                  }
+                },
+                {
+                  "id": "statistics-filter-provider",
+                  "component": "select",
+                  "props": {
+                    "name": "provider",
+                    "label": "Provider",
+                    "placeholder": "All providers",
+                    "width": "48",
+                    "action": "model.list",
+                    "items": [
+                      {
+                        "value": "",
+                        "label": "All providers"
+                      },
+                      {
+                        "value": "aion-labs",
+                        "label": "Aion Labs"
+                      },
+                      {
+                        "value": "amazon",
+                        "label": "Amazon"
+                      },
+                      {
+                        "value": "anthropic",
+                        "label": "Anthropic"
+                      },
+                      {
+                        "value": "baidu",
+                        "label": "Baidu"
+                      },
+                      {
+                        "value": "bytedance",
+                        "label": "ByteDance"
+                      },
+                      {
+                        "value": "bytedance-seed",
+                        "label": "ByteDance Seed"
+                      },
+                      {
+                        "value": "cognitivecomputations",
+                        "label": "Cognitive Computations"
+                      },
+                      {
+                        "value": "cohere",
+                        "label": "Cohere"
+                      },
+                      {
+                        "value": "deepseek",
+                        "label": "DeepSeek"
+                      },
+                      {
+                        "value": "elorian",
+                        "label": "Elorian"
+                      },
+                      {
+                        "value": "fireworks",
+                        "label": "Fireworks"
+                      },
+                      {
+                        "value": "google",
+                        "label": "Google"
+                      },
+                      {
+                        "value": "gryphe",
+                        "label": "Gryphe"
+                      },
+                      {
+                        "value": "ibm-granite",
+                        "label": "IBM Granite"
+                      },
+                      {
+                        "value": "inclusionai",
+                        "label": "inclusionAI"
+                      },
+                      {
+                        "value": "inference-net",
+                        "label": "Inference.net"
+                      },
+                      {
+                        "value": "kt",
+                        "label": "KT"
+                      },
+                      {
+                        "value": "liquid",
+                        "label": "Liquid AI"
+                      },
+                      {
+                        "value": "meta",
+                        "label": "Meta"
+                      },
+                      {
+                        "value": "meta-llama",
+                        "label": "Meta Llama"
+                      },
+                      {
+                        "value": "microsoft",
+                        "label": "Microsoft"
+                      },
+                      {
+                        "value": "minimax",
+                        "label": "MiniMax"
+                      },
+                      {
+                        "value": "mistralai",
+                        "label": "Mistral"
+                      },
+                      {
+                        "value": "moonshotai",
+                        "label": "Moonshot AI"
+                      },
+                      {
+                        "value": "morph",
+                        "label": "Morph"
+                      },
+                      {
+                        "value": "motif-technologies",
+                        "label": "Motif Technologies"
+                      },
+                      {
+                        "value": "nousresearch",
+                        "label": "Nous Research"
+                      },
+                      {
+                        "value": "nvidia",
+                        "label": "NVIDIA"
+                      },
+                      {
+                        "value": "openai",
+                        "label": "OpenAI"
+                      },
+                      {
+                        "value": "openrouter",
+                        "label": "Openrouter"
+                      },
+                      {
+                        "value": "particle-ai",
+                        "label": "Particle AI"
+                      },
+                      {
+                        "value": "perceptron",
+                        "label": "Perceptron"
+                      },
+                      {
+                        "value": "perplexity",
+                        "label": "Perplexity"
+                      },
+                      {
+                        "value": "prism-ml",
+                        "label": "Prism ML"
+                      },
+                      {
+                        "value": "qwen",
+                        "label": "Qwen"
+                      },
+                      {
+                        "value": "radixark",
+                        "label": "RadixArk"
+                      },
+                      {
+                        "value": "recursive",
+                        "label": "Recursive"
+                      },
+                      {
+                        "value": "reflection",
+                        "label": "Reflection"
+                      },
+                      {
+                        "value": "rekaai",
+                        "label": "Reka AI"
+                      },
+                      {
+                        "value": "relace",
+                        "label": "Relace"
+                      },
+                      {
+                        "value": "ricursiveai",
+                        "label": "Ricursive AI"
+                      },
+                      {
+                        "value": "sakana",
+                        "label": "Sakana AI"
+                      },
+                      {
+                        "value": "sao10k",
+                        "label": "Sao10K"
+                      },
+                      {
+                        "value": "scaledown",
+                        "label": "ScaleDown"
+                      },
+                      {
+                        "value": "stepfun",
+                        "label": "StepFun"
+                      },
+                      {
+                        "value": "tencent",
+                        "label": "Tencent"
+                      },
+                      {
+                        "value": "thedrummer",
+                        "label": "TheDrummer"
+                      },
+                      {
+                        "value": "thinkingmachines",
+                        "label": "Thinking Machines"
+                      },
+                      {
+                        "value": "tngtech",
+                        "label": "TNG Technology"
+                      },
+                      {
+                        "value": "typesafe",
+                        "label": "TypeSafe"
+                      },
+                      {
+                        "value": "upstage",
+                        "label": "Upstage"
+                      },
+                      {
+                        "value": "writer",
+                        "label": "Writer"
+                      },
+                      {
+                        "value": "x-ai",
+                        "label": "xAI"
+                      },
+                      {
+                        "value": "xiaomi",
+                        "label": "Xiaomi"
+                      },
+                      {
+                        "value": "z-ai",
+                        "label": "Z.ai"
+                      },
+                      {
+                        "value": "~anthropic",
+                        "label": "~Anthropic"
+                      },
+                      {
+                        "value": "~deepseek",
+                        "label": "~DeepSeek"
+                      },
+                      {
+                        "value": "~google",
+                        "label": "~Google"
+                      },
+                      {
+                        "value": "~moonshotai",
+                        "label": "~Moonshot AI"
+                      },
+                      {
+                        "value": "~openai",
+                        "label": "~OpenAI"
+                      },
+                      {
+                        "value": "~recursive",
+                        "label": "~Recursive"
+                      },
+                      {
+                        "value": "~unbiased",
+                        "label": "~Unbiased"
+                      },
+                      {
+                        "value": "~x-ai",
+                        "label": "~xAI"
+                      },
+                      {
+                        "value": "~z-ai",
+                        "label": "~Z.ai"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "statistics-filter-benchmark",
+                  "component": "select",
+                  "props": {
+                    "name": "hasBenchmark",
+                    "label": "Benchmarked",
+                    "placeholder": "All models",
+                    "width": "40",
+                    "action": "model.list",
+                    "items": [
+                      {
+                        "value": "",
+                        "label": "All models"
+                      },
+                      {
+                        "value": "yes",
+                        "label": "With benchmarks"
+                      },
+                      {
+                        "value": "no",
+                        "label": "Catalog only"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "statistics-filter-source",
+                  "component": "select",
+                  "props": {
+                    "name": "sourceFilter",
+                    "label": "Source",
+                    "placeholder": "All sources",
+                    "width": "40",
+                    "action": "model.list",
+                    "items": [
+                      {
+                        "value": "",
+                        "label": "All sources"
+                      },
+                      {
+                        "value": "openrouter",
+                        "label": "OpenRouter"
+                      },
+                      {
+                        "value": "aa",
+                        "label": "Artificial Analysis"
+                      },
+                      {
+                        "value": "livebench",
+                        "label": "LiveBench"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "statistics-filter-quant",
+                  "component": "select",
+                  "props": {
+                    "name": "quant",
+                    "label": "Quantization",
+                    "placeholder": "All quants",
+                    "width": "40",
+                    "action": "model.list",
+                    "items": [
+                      {
+                        "value": "",
+                        "label": "All quants"
+                      },
+                      {
+                        "value": "bf16",
+                        "label": "BF16"
+                      },
+                      {
+                        "value": "fp8",
+                        "label": "FP8"
+                      },
+                      {
+                        "value": "fp16",
+                        "label": "FP16"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "statistics-filter-price-tier",
+                  "component": "select",
+                  "props": {
+                    "name": "priceTier",
+                    "label": "Price tier",
+                    "placeholder": "All tiers",
+                    "width": "40",
+                    "action": "model.list",
+                    "items": [
+                      {
+                        "value": "",
+                        "label": "All tiers"
+                      },
+                      {
+                        "value": "frontier",
+                        "label": "Frontier"
+                      },
+                      {
+                        "value": "standard",
+                        "label": "Standard"
+                      },
+                      {
+                        "value": "efficient",
+                        "label": "Efficient"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "statistics-filter-actions",
+                  "component": "row",
+                  "props": {
+                    "gap": "2",
+                    "align": "center"
+                  },
+                  "children": [
+                    {
+                      "id": "statistics-filter-search-button",
+                      "component": "button",
+                      "props": {
+                        "label": "Apply",
+                        "type": "submit",
+                        "action": "model.list",
+                        "variant": "primary"
+                      }
+                    },
+                    {
+                      "id": "statistics-filter-refresh-button",
+                      "component": "button",
+                      "props": {
+                        "label": "Refresh live data",
+                        "icon": "refresh",
+                        "action": "model.refresh",
+                        "variant": "secondary"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "statistics-provenance",
+              "component": "text",
+              "props": {
+                "text": "Data captured {{allModels.0.capturedAt}} · {{allModels.length}} models. Counts follow the filters below.",
+                "variant": "caption",
+                "text_colour": "on-surface-variant",
+                "condition": "allModels.length > 0"
+              }
+            },
+            {
+              "id": "statistics-provenance-empty",
+              "component": "text",
+              "props": {
+                "text": "No models loaded. Press Refresh live data to fetch the catalogue.",
+                "variant": "caption",
+                "text_colour": "on-surface-variant",
+                "condition": "allModels.length == 0"
+              }
+            }
+          ]
+        },
+        {
+          "id": "statistics-results-panel",
+          "component": "column",
+          "props": {
+            "gap": "3",
+            "width": "full",
+            "surface": "low",
+            "rounded": "2xl",
+            "padding": "md"
+          },
+          "children": [
+            {
+              "id": "statistics-results-header",
+              "component": "row",
+              "props": {
+                "align": "center",
+                "justify": "between",
+                "width": "full",
+                "wrap": true
+              },
+              "children": [
+                {
+                  "id": "statistics-results-title",
+                  "component": "text",
+                  "props": {
+                    "text": "Model ranking",
+                    "variant": "heading"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "statistics-results-caption",
+              "component": "text",
+              "props": {
+                "text": "Benchmarked models rank first (AA composite + LMArena Elo + LiveBench), followed by all remaining OpenRouter catalog models with real pricing. Missing website metrics render as “—” rather than an estimate.",
+                "variant": "caption",
+                "text_colour": "on-surface-variant"
+              }
+            },
+            {
+              "id": "statistics-results-body-slot",
+              "component": "container",
+              "props": {
+                "type": "column",
+                "gap": "2"
+              },
+              "children": [
+                {
+                  "id": "statistics-results-body",
+                  "component": "column",
+                  "props": {
+                    "gap": "2"
+                  },
+                  "children": [
+                    {
+                      "id": "statistics-results-badge",
+                      "component": "badge",
+                      "props": {
+                        "text": "{{allModels.length}} matching models"
+                      }
+                    },
+                    {
+                      "id": "statistics-results-table",
+              "component": "table",
+              "props": {
+                "padding": "md",
+                "action": "model.list",
+                "source": "allModels",
+                "column_controls": true,
+                "reorderable": true,
+                "client_filter": [
+                  {
+                    "name": "search",
+                    "field": "id",
+                    "mode": "contains"
+                  },
+                  {
+                    "name": "provider",
+                    "field": "provider",
+                    "mode": "eq"
+                  },
+                  {
+                    "name": "hasBenchmark",
+                    "field": "hasBenchmark",
+                    "mode": "eq"
+                  },
+                  {
+                    "name": "sourceFilter",
+                    "field": "sources",
+                    "mode": "contains"
+                  },
+                  {
+                    "name": "quant",
+                    "field": "quant",
+                    "mode": "eq"
+                  },
+                  {
+                    "name": "priceTier",
+                    "field": "priceTier",
+                    "mode": "eq"
+                  }
+                ],
+                "columns": [
+                  {
+                    "field": "valueDisplay",
+                    "label": "Value",
+                    "width": 85,
+                    "sortable": true
+                  },
+                  {
+                    "field": "id",
+                    "label": "Model",
+                    "width": 250,
+                    "wrap": true,
+                    "sortable": true
+                  },
+                  {
+                    "field": "provider",
+                    "label": "Provider",
+                    "width": 100,
+                    "sortable": true,
+                    "render": "badge",
+                    "tone_map": {
+                      "deepseek": "accent",
+                      "anthropic": "supporting",
+                      "meta": "supporting",
+                      "openai": "accent"
+                    }
+                  },
+                  {
+                    "field": "aaComposite",
+                    "label": "AA Comp",
+                    "width": 95,
+                    "sortable": true
+                  },
+                  {
+                    "field": "aaIntelligence",
+                    "label": "AA Intel",
+                    "width": 95,
+                    "sortable": true
+                  },
+                  {
+                    "field": "aaCoding",
+                    "label": "AA Code",
+                    "width": 90,
+                    "sortable": true
+                  },
+                  {
+                    "field": "lmarenaElo",
+                    "label": "LMArena Elo",
+                    "width": 110,
+                    "sortable": true
+                  },
+                  {
+                    "field": "livebenchAvg",
+                    "label": "LiveBench",
+                    "width": 100,
+                    "sortable": true
+                  },
+                  {
+                    "field": "blendedPerM",
+                    "label": "Blended $/M",
+                    "width": 100,
+                    "sortable": true
+                  },
+                  {
+                    "field": "cachePerM",
+                    "label": "Cache $/M",
+                    "width": 90,
+                    "sortable": true
+                  },
+                  {
+                    "field": "contextLength",
+                    "label": "Context",
+                    "width": 90,
+                    "sortable": true
+                  },
+                  {
+                    "field": "sources",
+                    "label": "Sources",
+                    "width": 170,
+                    "wrap": true,
+                    "sortable": true
+                  },
+                  {
+                    "field": "capturedAt",
+                    "label": "Captured",
+                    "width": 105,
+                    "sortable": true
+                  }
+                ],
+                "headers": [
+                  "Value",
+                  "Model",
+                  "Provider",
+                  "AA Comp",
+                  "AA Intel",
+                  "AA Code",
+                  "LMArena Elo",
+                  "LiveBench",
+                  "Blended $/M",
+                  "Cache $/M",
+                  "Context",
+                  "Sources",
+                  "Captured"
+                ],
+                "density": "compact",
+                "rounded": "2xl",
+                "surface": "high",
+                "page_size": 50
+              }
+            }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "statistics-empty-slot",
+              "component": "container",
+              "props": {
+                "type": "column",
+                "gap": "2"
+              },
+              "children": []
+            },
+            {
+              "id": "statistics-results-footnote",
+              "component": "text",
+              "props": {
+                "text": "Data read from schemas_db/omnirank/data/models.json. Click Refresh live data to fetch all models from OpenRouter, LMArena, LiveBench, and Artificial Analysis.",
+                "variant": "caption",
+                "text_colour": "on-surface-variant"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "icon": "bar_chart",
+    "nav": true,
+    "group": "OmniRank",
+    "order": 10
+  },
+  "data_sources": [
+    {
+      "id": "allModels",
+      "source_type": "entity",
+      "entity": "models"
+    }
+  ]
+}

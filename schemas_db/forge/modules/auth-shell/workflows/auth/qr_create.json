@@ -1,0 +1,28 @@
+{
+  "id": "auth.qr_create",
+  "name": "auth.qr_create",
+  "blueprint": {
+    "kind": "chain",
+    "actions": [
+      { "kind": "store_update", "path": "qr_error", "value": { "kind": "literal", "value": "" } },
+      {
+        "kind": "error_handler",
+        "primary": {
+          "kind": "chain",
+          "actions": [
+            { "kind": "custom", "handler": "action", "payload": { "name": "auth_qr_create", "args": {} } },
+            { "kind": "store_update", "path": "qr_challenge_id", "value": { "kind": "path", "path": "__result.challenge_id", "default": "" } },
+            { "kind": "store_update", "path": "qr_code", "value": { "kind": "path", "path": "__result.code", "default": "" } },
+            { "kind": "store_update", "path": "qr_image", "value": { "kind": "path", "path": "__result.qr_image", "default": "" } }
+          ]
+        },
+        "handler": {
+          "kind": "chain",
+          "actions": [
+            { "kind": "store_update", "path": "qr_error", "value": { "kind": "path", "path": "__error", "default": "Could not create QR code" } }
+          ]
+        }
+      }
+    ]
+  }
+}

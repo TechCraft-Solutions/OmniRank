@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OmniRank
+Comment=Rank OpenRouter LLM candidates by real benchmark value
+Exec=omnirank
+Icon=omnirank
+Terminal=false
+Categories=Development;Utility;

@@ -1,0 +1,335 @@
+{
+  "id": "appearance",
+  "title": "Appearance",
+  "route": "/appearance",
+  "elements": [
+    {
+      "id": "appearance-root",
+      "component": "container",
+      "props": {
+        "type": "column",
+        "gap": "lg"
+      },
+      "children": [
+        {
+          "id": "appearance-heading",
+          "component": "text",
+          "props": {
+            "text": "Appearance",
+            "variant": "heading"
+          }
+        },
+        {
+          "id": "appearance-mode-card",
+          "component": "card",
+          "props": {
+            "title": "Mode"
+          },
+          "children": [
+            {
+              "id": "appearance-mode-hint",
+              "component": "text",
+              "props": {
+                "text": "Light, dark, or follow the system.",
+                "variant": "caption"
+              }
+            },
+            {
+              "id": "appearance-mode-row",
+              "component": "container",
+              "props": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "wrap": true
+              },
+              "children": [
+                {
+                  "id": "appearance-mode-light",
+                  "component": "button",
+                  "props": {
+                    "label": "Light",
+                    "action": "ui.command",
+                    "payload": { "command": "set_color_mode", "mode": "light" }
+                  }
+                },
+                {
+                  "id": "appearance-mode-dark",
+                  "component": "button",
+                  "props": {
+                    "label": "Dark",
+                    "action": "ui.command",
+                    "payload": { "command": "set_color_mode", "mode": "dark" }
+                  }
+                },
+                {
+                  "id": "appearance-mode-system",
+                  "component": "button",
+                  "props": {
+                    "label": "System",
+                    "action": "ui.command",
+                    "payload": { "command": "set_color_mode", "mode": "system" }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "appearance-palette-card",
+          "component": "card",
+          "props": {
+            "title": "Palette"
+          },
+          "children": [
+            {
+              "id": "appearance-palette-hint",
+              "component": "text",
+              "props": {
+                "text": "Your pick overrides the app's palette for this user; App default returns to it.",
+                "variant": "caption"
+              }
+            },
+            {
+              "id": "appearance-palette-row",
+              "component": "container",
+              "props": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "wrap": true
+              },
+              "children": [
+                {
+                  "id": "appearance-palette-default",
+                  "component": "button",
+                  "props": {
+                    "label": "App default",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-porcelain",
+                  "component": "button",
+                  "props": {
+                    "label": "Porcelain",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "porcelain" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-mist",
+                  "component": "button",
+                  "props": {
+                    "label": "Mist",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "mist" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-lagoon",
+                  "component": "button",
+                  "props": {
+                    "label": "Lagoon",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "lagoon" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-dune",
+                  "component": "button",
+                  "props": {
+                    "label": "Dune",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "dune" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-berry",
+                  "component": "button",
+                  "props": {
+                    "label": "Berry",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "berry" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-vesper",
+                  "component": "button",
+                  "props": {
+                    "label": "Vesper",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "vesper" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-sakura",
+                  "component": "button",
+                  "props": {
+                    "label": "Sakura",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "sakura" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-forest",
+                  "component": "button",
+                  "props": {
+                    "label": "Forest",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "forest" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-ocean",
+                  "component": "button",
+                  "props": {
+                    "label": "Ocean",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "ocean" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-ultraviolet",
+                  "component": "button",
+                  "props": {
+                    "label": "Ultraviolet",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "ultraviolet" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-solar",
+                  "component": "button",
+                  "props": {
+                    "label": "Solar",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "solar" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-graphite",
+                  "component": "button",
+                  "props": {
+                    "label": "Graphite",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "graphite" }
+                  }
+                },
+                {
+                  "id": "appearance-palette-clay",
+                  "component": "button",
+                  "props": {
+                    "label": "Clay",
+                    "action": "ui.command",
+                    "payload": { "command": "set_palette", "palette": "clay" }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "appearance-surface-card",
+          "component": "card",
+          "props": {
+            "title": "Display"
+          },
+          "children": [
+            {
+              "id": "appearance-surface-hint",
+              "component": "text",
+              "props": {
+                "text": "Solid is the default; Glass is translucent over the backdrop.",
+                "variant": "caption"
+              }
+            },
+            {
+              "id": "appearance-surface-row",
+              "component": "container",
+              "props": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "wrap": true
+              },
+              "children": [
+                {
+                  "id": "appearance-surface-solid",
+                  "component": "button",
+                  "props": {
+                    "label": "Solid",
+                    "action": "ui.command",
+                    "payload": { "command": "set_surface_mode", "mode": "solid" }
+                  }
+                },
+                {
+                  "id": "appearance-surface-glass",
+                  "component": "button",
+                  "props": {
+                    "label": "Glass",
+                    "action": "ui.command",
+                    "payload": { "command": "set_surface_mode", "mode": "glass" }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "appearance-sections",
+          "component": "container",
+          "props": {
+            "type": "column",
+            "gap": "lg",
+            "iterate": "appearance_sections"
+          },
+          "children": [
+            {
+              "id": "appearance-section-card",
+              "component": "card",
+              "props": {
+                "title": "{{appearance_section.title}}"
+              },
+              "children": [
+                {
+                  "id": "appearance-section-description",
+                  "component": "text",
+                  "props": {
+                    "text": "{{appearance_section.description}}",
+                    "variant": "caption",
+                    "condition": "appearance_section.description"
+                  }
+                },
+                {
+                  "id": "appearance-section-link",
+                  "component": "link",
+                  "props": {
+                    "href": "{{appearance_section.link_href}}",
+                    "text": "{{appearance_section.link_text}}",
+                    "condition": "appearance_section.link_href"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "title": "Appearance",
+    "icon": "palette",
+    "group": "Settings",
+    "order": 9000,
+    "nav": false
+  },
+  "data_sources": [
+    {
+      "id": "appearance_sections",
+      "source_type": "entity",
+      "entity": "appearance_sections"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "Model",
+  "name": "Model",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "provider",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "quant",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "aaComposite",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "aaIntelligence",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "aaCoding",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "aaAgentic",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "aaEngineering",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "intelligenceSource",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "priceTier",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "cachePerM",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "promptPerM",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "outputPerM",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "blendedPerM",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "omniValueScore",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "valueDisplay",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "contextLength",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "lmarenaElo",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "lmarenaCodingElo",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "livebenchAvg",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "livebenchCoding",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "tokensPerSec",
+      "type": "json",
+      "required": false
+    },
+    {
+      "name": "sources",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "hasBenchmark",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "capturedAt",
+      "type": "string",
+      "required": false
+    }
+  ]
+}

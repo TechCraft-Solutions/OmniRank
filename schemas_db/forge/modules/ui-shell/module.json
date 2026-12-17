@@ -1,0 +1,17 @@
+{
+  "id": "ui-shell",
+  "version": "1.0.0",
+  "scope": "global",
+  "namespace": "ui-shell",
+  "requires": {
+    "engine": [],
+    "modules": []
+  },
+  "provides": {
+    "chains": [
+      "ui.navigate",
+      "ui.command",
+      "auth.logout"
+    ]
+  }
+}

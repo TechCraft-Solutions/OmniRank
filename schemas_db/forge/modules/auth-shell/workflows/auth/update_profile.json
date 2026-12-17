@@ -1,0 +1,41 @@
+{
+  "id": "auth.update_profile",
+  "name": "auth.update_profile",
+  "blueprint": {
+    "kind": "chain",
+    "actions": [
+      { "kind": "store_update", "path": "profile_error", "value": { "kind": "literal", "value": "" } },
+      { "kind": "store_update", "path": "profile_notice", "value": { "kind": "literal", "value": "" } },
+      {
+        "kind": "error_handler",
+        "primary": {
+          "kind": "chain",
+          "actions": [
+            {
+              "kind": "custom",
+              "handler": "action",
+              "payload": {
+                "name": "auth_update_profile",
+                "args": {
+                  "display_name": { "kind": "path", "path": "display_name", "default": "" },
+                  "email": { "kind": "path", "path": "email", "default": "" },
+                  "avatar_url": { "kind": "path", "path": "avatar_url", "default": "" }
+                }
+              }
+            },
+            { "kind": "store_update", "path": "account.display_name", "value": { "kind": "path", "path": "__result.user.display_name", "default": "" } },
+            { "kind": "store_update", "path": "account.email", "value": { "kind": "path", "path": "__result.user.email", "default": "" } },
+            { "kind": "store_update", "path": "account.avatar_url", "value": { "kind": "path", "path": "__result.user.avatar_url", "default": "" } },
+            { "kind": "store_update", "path": "profile_notice", "value": { "kind": "literal", "value": "Profile saved." } }
+          ]
+        },
+        "handler": {
+          "kind": "chain",
+          "actions": [
+            { "kind": "store_update", "path": "profile_error", "value": { "kind": "path", "path": "__error", "default": "Could not save profile" } }
+          ]
+        }
+      }
+    ]
+  }
+}

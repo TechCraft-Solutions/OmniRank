@@ -1,0 +1,29 @@
+{
+  "id": "auth.logout",
+  "name": "auth.logout",
+  "blueprint": {
+    "kind": "chain",
+    "actions": [
+      {
+        "kind": "store_update",
+        "path": "auth",
+        "value": {
+          "kind": "literal",
+          "value": null
+        }
+      },
+      {
+        "kind": "custom",
+        "handler": "session_clear",
+        "payload": {}
+      },
+      {
+        "kind": "navigate",
+        "route": {
+          "kind": "literal",
+          "value": "/login"
+        }
+      }
+    ]
+  }
+}

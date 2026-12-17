@@ -1,0 +1,48 @@
+{
+  "id": "ui.command",
+  "name": "ui.command",
+  "blueprint": {
+    "kind": "chain",
+    "actions": [
+      {
+        "kind": "custom",
+        "handler": "action",
+        "payload": {
+          "name": "ui_command",
+          "args": {
+            "command": {
+              "kind": "path",
+              "path": "command",
+              "default": null
+            },
+            "mode": {
+              "kind": "path",
+              "path": "mode",
+              "default": null
+            },
+            "target": {
+              "kind": "path",
+              "path": "target",
+              "default": null
+            },
+            "modal_id": {
+              "kind": "path",
+              "path": "modal_id",
+              "default": null
+            },
+            "panel_id": {
+              "kind": "path",
+              "path": "panel_id",
+              "default": null
+            },
+            "menu_id": {
+              "kind": "path",
+              "path": "menu_id",
+              "default": null
+            }
+          }
+        }
+      }
+    ]
+  }
+}

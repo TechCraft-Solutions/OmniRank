@@ -1,0 +1,74 @@
+{
+  "id": "model.refresh",
+  "name": "model.refresh",
+  "blueprint": {
+    "kind": "chain",
+    "actions": [
+      {
+        "kind": "store_update",
+        "path": "error",
+        "value": ""
+      },
+      {
+        "kind": "error_handler",
+        "primary": {
+          "kind": "process_spawn",
+          "command": "python3",
+          "args": [
+            "OmniRank/tools/build_models.py",
+            "--live"
+          ],
+          "capture_stdout": true
+        },
+        "handler": {
+          "kind": "store_update",
+          "path": "error",
+          "value": "Refresh failed \u2014 could not fetch live data; showing the saved catalogue."
+        }
+      },
+      {
+        "kind": "custom",
+        "handler": "action",
+        "payload": {
+          "name": "ui_command",
+          "args": {
+            "command": "refresh_data",
+            "sources": [
+              {
+                "id": "allModels",
+                "source_type": "entity",
+                "entity": "models"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "kind": "store_update",
+        "path": "__result.target",
+        "value": "$layout"
+      },
+      {
+        "kind": "store_update",
+        "path": "__result.element",
+        "value": {
+          "ref": "$layout"
+        }
+      },
+      {
+        "kind": "store_update",
+        "path": "__result.store",
+        "value": {}
+      },
+      {
+        "kind": "store_update",
+        "path": "__result.store.error",
+        "value": {
+          "kind": "path",
+          "path": "error",
+          "default": ""
+        }
+      }
+    ]
+  }
+}

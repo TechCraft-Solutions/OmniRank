@@ -1,0 +1,13 @@
+{
+  "id": "auth.login_cancel_2fa",
+  "name": "auth.login_cancel_2fa",
+  "blueprint": {
+    "kind": "chain",
+    "actions": [
+      { "kind": "store_update", "path": "requires_2fa", "value": { "kind": "literal", "value": false } },
+      { "kind": "store_update", "path": "challenge_id", "value": { "kind": "literal", "value": "" } },
+      { "kind": "store_update", "path": "totp_code", "value": { "kind": "literal", "value": "" } },
+      { "kind": "store_update", "path": "error", "value": { "kind": "literal", "value": "" } }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "appearance",
+  "version": "1.1.0",
+  "scope": "global",
+  "namespace": "appearance",
+  "requires": {
+    "engine": [],
+    "modules": ["ui-shell"]
+  },
+  "provides": {
+    "models": ["AppearanceSection"],
+    "screens": ["appearance"]
+  }
+}

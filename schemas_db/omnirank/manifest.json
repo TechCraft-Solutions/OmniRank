@@ -1,0 +1,37 @@
+{
+  "id": "com.tcs.omnirank",
+  "app_id": "com.tcs.omnirank",
+  "schema_version": "1.0.0",
+  "built_at": "2026-11-19T00:00:00Z",
+  "name": "OmniRank",
+  "settings": {
+    "theme_params": {
+      "palette": "mist",
+      "accent": { "light": "#B8F34A", "dark": "#B8F34A" },
+      "on_accent": { "light": "#0C1206", "dark": "#0C1206" },
+      "accent_hover": { "dark": "#C6F86A" }
+    },
+    "color_mode": "dark",
+    "default_page": "/",
+    "chrome": "engine",
+    "chrome_titlebar": "always",
+    "chrome_sidebar": "always",
+    "layout_variant": "app-shell",
+    "bottom_nav": [
+      {
+        "route": "/",
+        "icon": "bar_chart",
+        "label": "Leaderboard",
+        "children": []
+      }
+    ],
+    "content_modules": [
+      {
+        "id": "auth-shell"
+      },
+      {
+        "id": "appearance"
+      }
+    ]
+  }
+}

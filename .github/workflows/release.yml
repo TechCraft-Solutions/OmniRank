@@ -1,0 +1,61 @@
+name: Release
+
+# Tag-driven release: builds every platform through the reusable workflows
+# and attaches their artifacts to one GitHub Release.
+#
+#   git tag v0.1.0 && git push origin v0.1.0
+#
+# The desktop and android workflows also run on their own for pushes and
+# pull requests; this file only adds the collection and publishing step.
+# A manual run (workflow_dispatch) republishes an existing tag.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to (re)build and publish
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  desktop:
+    name: Desktop builds
+    uses: ./.github/workflows/desktop.yml
+    secrets: inherit
+
+  android:
+    name: Android build
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+
+  publish:
+    name: Publish the GitHub Release
+    needs: [desktop, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download every build artifact
+        uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          ls -lR release
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/* --clobber
+          else
+            gh release create "$TAG" release/* --title "$TAG" --generate-notes
+          fi

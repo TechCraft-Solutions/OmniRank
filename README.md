@@ -203,12 +203,18 @@ cd OmniRank
 
 cargo run -p omnirank                  # desktop window (Linux: WebKitGTK 4.1 dev packages)
 cargo build --release -p omnirank      # release binary at target/release/omnirank
-bash scripts/package-linux.sh --dry-run
 ```
 
-`ci/pinned-refs.env` records the engine commits CI builds against, and
-`scripts/ci/prepare-workspace.sh` reconstructs this layout in a fresh
-directory (it is what the workflows run).
+`ci/pinned-refs.env` records the engine commits CI builds against. The
+packaging actions and the workspace-reconstruction script live in
+[forge-ci](https://github.com/TechCraft-Solutions/forge-ci); from a checkout of
+it beside this one:
+
+```bash
+APP_DIR=. APP_NAME=OmniRank APP_SLUG=omnirank BUNDLE_ID=com.tcs.omnirank \
+  bash ../forge-ci/actions/package-linux/package-linux.sh \
+  --binary target/release/omnirank --dry-run
+```
 
 Android goes through Forge's mobile packaging workspace
 (`forge/platforms/mobile/README.md`):
@@ -220,11 +226,13 @@ bash forge/platforms/mobile/scripts/build-app.sh com.tcs.omnirank OmniRank \
 
 ## Releases and CI/CD
 
-| Workflow | Trigger | Builds |
-|---|---|---|
-| `.github/workflows/desktop.yml` | push / pull request / dispatch | Linux AppImage + deb, Windows zip, macOS universal dmg + zip |
-| `.github/workflows/android.yml` | push / pull request / dispatch | signed release APK (aarch64) |
-| `.github/workflows/release.yml` | `v*` tags / dispatch | both of the above, then a GitHub Release with every artifact |
+Releases are built by the shared pipeline in
+[TechCraft-Solutions/forge-ci](https://github.com/TechCraft-Solutions/forge-ci).
+`.github/workflows/release.yml` is a thin caller of its
+`app-release.yml@v1`: a `v*` tag builds Linux (AppImage + deb), Windows, macOS
+and Android artifacts and publishes them as one GitHub Release; dispatching
+the workflow with an existing tag republishes it. The pipeline definition and
+the packaging actions live in forge-ci, not here.
 
 The engine repositories are cloned at the refs in `ci/pinned-refs.env`
 (`FORGE_REF` / `NOSQL_REF` override them per run).
@@ -236,7 +244,8 @@ Actions secrets (Settings → Secrets and variables → Actions):
 | `ANDROID_KEY_BASE64` | Android | base64 of the release `.jks` keystore |
 | `ANDROID_KEY_ALIAS` | Android | key alias inside the keystore |
 | `ANDROID_KEY_PASSWORD` | Android | keystore and key password |
-| `FORGE_CHECKOUT_TOKEN` | both | optional token, only when `forge`/`nosql_orm` are private |
+| `FORGE_CHECKOUT_TOKEN` | desktop + Android | optional token, only when `forge`/`nosql_orm` are private |
+| `WEBHOOK_URL`, `DISCORD_BOT_TOKEN` | Discord announcement | optional; the release post is skipped without them |
 
 Publish the repository and set the secrets in one idempotent pass (requires an
 authenticated `gh`, https://cli.github.com):

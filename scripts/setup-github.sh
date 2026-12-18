@@ -260,14 +260,26 @@ fi
 
 if ! git -C "$repo_root" remote get-url origin >/dev/null 2>&1; then
   run git -C "$repo_root" remote add origin "https://github.com/$slug.git"
+elif [[ -d $repo_root/.git ]]; then
+  origin_url=$(git -C "$repo_root" remote get-url origin)
+  case $origin_url in
+    *"$slug"*) ;;
+    *) die "origin points at $origin_url, not $slug; fix the remote or pass --owner/--repo" ;;
+  esac
 fi
 
 if ((do_push)); then
   if [[ -z $branch ]]; then
-    branch=$(git -C "$repo_root" symbolic-ref --quiet --short HEAD)
+    if [[ -d $repo_root/.git ]]; then
+      branch=$(git -C "$repo_root" symbolic-ref --quiet --short HEAD)
+    else
+      branch=main
+    fi
   fi
-  git -C "$repo_root" rev-parse --verify -q "$branch" >/dev/null ||
-    die "branch $branch has no commits to push"
+  if [[ -d $repo_root/.git ]]; then
+    git -C "$repo_root" rev-parse --verify -q "$branch" >/dev/null ||
+      die "branch $branch has no commits to push"
+  fi
   run git -C "$repo_root" push -u origin "$branch"
 fi
 

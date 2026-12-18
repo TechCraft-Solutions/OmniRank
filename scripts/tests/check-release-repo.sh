@@ -72,7 +72,7 @@ import yaml
 
 workflows = pathlib.Path(sys.argv[1])
 # Organization-level secrets, not repository secrets: the Discord
-# notification workflow reads them from the organization.
+# notification reads them from the organization.
 org_secrets = {"DISCORD_BOT_TOKEN", "WEBHOOK_URL"}
 declared = set()
 referenced = {}
@@ -83,6 +83,9 @@ for path in sorted(workflows.glob("*.yml")):
     if isinstance(triggers, dict):
         call = triggers.get("workflow_call") or {}
         declared.update((call.get("secrets") or {}).keys())
+    # A caller hands repository secrets to the shared reusable workflow.
+    for job in (doc.get("jobs") or {}).values():
+        declared.update((job.get("secrets") or {}).keys())
     for name in re.findall(r"secrets\.([A-Za-z0-9_]+)", text):
         referenced.setdefault(name, set()).add(path.name)
 

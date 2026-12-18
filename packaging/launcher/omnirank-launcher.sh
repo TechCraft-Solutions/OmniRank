@@ -56,15 +56,16 @@ fi
 
 if [ "$seed" = 1 ]; then
   mkdir -p "$app_data/schemas_db"
-  # Refresh the app definitions, never the user's collected data/.
-  (
-    cd "$share/schemas_db" &&
-      tar -cf - --exclude 'omnirank/data' .
-  ) | tar -xf - -C "$app_data/schemas_db"
-  # Seed the shipped rows only where the user has no file yet.
-  if [ -d "$share/schemas_db/omnirank/data" ]; then
-    mkdir -p "$app_data/schemas_db/omnirank/data"
-    cp -Rn "$share/schemas_db/omnirank/data/." "$app_data/schemas_db/omnirank/data/" 2>/dev/null || true
+  # Everything the user does not have yet: definitions and the shipped seed rows.
+  cp -Rn "$share/schemas_db/." "$app_data/schemas_db/"
+  # Refresh the app definitions on upgrade; data/ is never overwritten.
+  for collection in manifest.json models screens shells widgets workflows logic; do
+    if [ -e "$share/schemas_db/omnirank/$collection" ]; then
+      cp -R "$share/schemas_db/omnirank/$collection" "$app_data/schemas_db/omnirank/"
+    fi
+  done
+  if [ -d "$share/schemas_db/forge" ]; then
+    cp -R "$share/schemas_db/forge/." "$app_data/schemas_db/forge/"
   fi
   printf '%s\n' "$version" >"$app_data/content-version"
 fi

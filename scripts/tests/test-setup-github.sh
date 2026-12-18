@@ -169,6 +169,60 @@ else
   echo "ok    a nested repository is refused without --init"
 fi
 
+# --- optional: a real keys file, checked in --dry-run only -------------------
+#
+# Usage: test-setup-github.sh [REAL_KEYS_FILE]
+# Proves the script's dry-run output never contains a value from the real
+# file. Values are read here and only ever compared, never printed.
+
+if (($#)); then
+  real=$1
+  [[ -f $real ]] || {
+    echo "test: no such keys file: $real" >&2
+    exit 2
+  }
+  real_out=$tmp/real.log
+  PATH="$stub_bin:$PATH" bash "$work/scripts/setup-github.sh" \
+    --keys-file "$real" --no-push --dry-run >"$real_out" 2>&1 ||
+    {
+      echo "test: dry run against $real failed" >&2
+      exit 1
+    }
+  leaked=$(python3 - "$real" "$real_out" <<'PY'
+import sys
+
+keys, out = sys.argv[1], open(sys.argv[2], encoding="utf-8", errors="replace").read()
+# The keys-file path itself is not secret; a short value can be a substring
+# of it ("upload" in /tmp/.../uploads/...). Remove it before comparing.
+out = out.replace(keys, "<keys-file>")
+entries, key, value = [], "", []
+for line in open(keys, encoding="utf-8", errors="replace").read().splitlines():
+    if line.strip() == "":
+        if key:
+            entries.append((key, "\n".join(value)))
+        key, value = "", []
+    elif line.lstrip().startswith("#"):
+        continue
+    elif "=" in line and not key:
+        key, first = line.split("=", 1)
+        value = [first]
+    elif key:
+        value.append(line)
+if key:
+    entries.append((key, "\n".join(value)))
+leaks = [name for name, val in entries
+         if val.strip() and any(part for part in val.splitlines() if part and part in out)]
+print(" ".join(leaks))
+PY
+)
+  if [[ -n $leaked ]]; then
+    echo "FAIL  dry-run output contains values of: $leaked" >&2
+    fail=1
+  else
+    echo "ok    no real keys-file value appears in the dry-run output"
+  fi
+fi
+
 if ((fail)); then
   echo "test: FAILED" >&2
   exit 1

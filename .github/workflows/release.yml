@@ -41,7 +41,8 @@ jobs:
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
       # The hub address shipped in the package (setup page skipped when valid).
-      FORGE_HUB_URI: ${{ secrets.MONGODB_URI }}
+      FORGE_HUB_URI: ${{ secrets.FORGE_HUB_URI }}
+      FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
       ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}

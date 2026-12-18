@@ -29,7 +29,7 @@ concurrency:
 jobs:
   release:
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.4
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.5
     with:
       app_name: OmniRank
       app_slug: omnirank

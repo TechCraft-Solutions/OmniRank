@@ -9,6 +9,22 @@ setlocal EnableExtensions
 
 set "APP_DATA=%LOCALAPPDATA%\com.tcs.omnirank"
 set "SHARE=%~dp0share\omnirank"
+
+rem The deployment hub is deployment-owned: replace it when the package
+rem carries one, remove a stale credential otherwise. hub.json is untouched.
+if exist "%SHARE%\hub.env" (
+  if not exist "%APP_DATA%" mkdir "%APP_DATA%"
+  copy /Y "%SHARE%\hub.env" "%APP_DATA%\hub.env" >nul
+) else (
+  if exist "%APP_DATA%\hub.env" del /Q "%APP_DATA%\hub.env"
+)
+
+rem A content-free package (content_mode: hub) pulls its tree on first run.
+if not exist "%SHARE%\schemas_db\omnirank\manifest.json" (
+  "%~dp0omnirank.exe" %*
+  exit /b %errorlevel%
+)
+
 set "VERSION=unknown"
 if exist "%SHARE%\content-version" set /p VERSION=<"%SHARE%\content-version"
 set "CURRENT="

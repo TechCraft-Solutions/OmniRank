@@ -29,17 +29,30 @@ if [ ! -x "$bin" ]; then
   bin=$self_dir/../lib/omnirank/omnirank-bin
 fi
 share=$self_dir/../share/omnirank
-if [ ! -d "$share/schemas_db" ]; then
+if [ ! -d "$share" ] && [ -d "$self_dir/../Resources" ]; then
   share=$self_dir/../Resources
-fi
-
-if [ ! -f "$share/schemas_db/omnirank/manifest.json" ]; then
-  echo "omnirank: packaged content is missing under $share" >&2
-  exit 1
 fi
 
 data_home=${XDG_DATA_HOME:-$HOME/.local/share}
 app_data=$data_home/com.tcs.omnirank
+
+# The deployment hub is deployment-owned: a package that carries one replaces
+# it, a package without one removes a stale credential (an upgrade must not
+# keep talking to the old hub). The user's own hub.json is untouched.
+if [ -f "$share/hub.env" ]; then
+  mkdir -p "$app_data"
+  cp "$share/hub.env" "$app_data/hub.env"
+  chmod 600 "$app_data/hub.env"
+else
+  rm -f "$app_data/hub.env"
+fi
+
+# A content-free package (content_mode: hub) pulls its whole tree on first
+# run; there is nothing to seed.
+if [ ! -f "$share/schemas_db/omnirank/manifest.json" ]; then
+  exec "$bin" "$@"
+fi
+
 version=$(cat "$share/content-version" 2>/dev/null || printf 'unknown')
 current=$(cat "$app_data/content-version" 2>/dev/null || true)
 

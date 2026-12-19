@@ -29,7 +29,7 @@ concurrency:
 jobs:
   release:
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.8
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.9
     with:
       app_name: OmniRank
       app_slug: omnirank
@@ -48,4 +48,4 @@ jobs:
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       # Optional Discord announcement; unset secrets skip it.
       DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-      DISCORD_WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
